@@ -51,7 +51,17 @@
   const cartTotalEl = $('#cartTotal');
   const checkoutBtn = $('#checkoutBtn');
 
-  let cart = JSON.parse(localStorage.getItem('cartData')) || [];
+  // Savatchani xavfsiz yuklash (xatolik bo'lsa bo'sh array qaytaradi)
+  let cart = [];
+  try {
+    const storedCart = localStorage.getItem('cartData');
+    cart = storedCart ? JSON.parse(storedCart) : [];
+    if (!Array.isArray(cart)) cart = []; // Agar array bo'lmasa, tozalanadi
+  } catch (e) {
+    console.error("Savatcha ma'lumotlari buzilgan, tozalandi:", e);
+    cart = [];
+    localStorage.removeItem('cartData');
+  }
 
   function openDrawer() {
     if (drawer) drawer.classList.add('open');
