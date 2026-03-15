@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Savatcha</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #f4f4f9;
+      }
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .cart-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+      .cart-total {
+        font-size: 20px;
+        font-weight: bold;
+        text-align: right;
+        margin-top: 20px;
+      }
+      .checkout-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: #28a745;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .checkout-btn:hover {
+        background: #218838;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Savatcha</h1>
+
+    <div class="cart-container" id="cartContainer">
+      <!-- Mahsulotlar shu yerda chiqadi -->
+    </div>
+
+    <div class="cart-total">Jami: <span id="cartTotal">0</span> so‘m</div>
+
+    <button class="checkout-btn" id="checkoutBtn">
+      Buyurtma rasmiylashtirish
+    </button>
+
+    <script>
+      // LocalStorage-dan savatchani olish
+      let cart = JSON.parse(localStorage.getItem('cartData')) || [];
+      const cartContainer = document.getElementById('cartContainer');
+      const cartTotalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      function renderCart() {
+        cartContainer.innerHTML = '';
+        let total = 0;
+
+        if (cart.length === 0) {
+          cartContainer.innerHTML = '<p>Savatcha bo‘sh</p>';
+          cartTotalEl.textContent = 0;
+          return;
+        }
+
+        cart.forEach((item) => {
+          total += item.price * item.qty;
+
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `
+          <span>${item.title} (x${item.qty})</span>
+          <span>${(item.price * item.qty).toLocaleString()} so‘m</span>
+        `;
+          cartContainer.appendChild(div);
+        });
+
+        cartTotalEl.textContent = total.toLocaleString();
+      }
+
+      checkoutBtn.addEventListener('click', () => {
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user) {
+          alert('Iltimos, avval tizimga kiring!');
+          window.location.href = 'royhat.html';
+          return;
+        }
+        if (cart.length === 0) {
+          alert('Savatcha bo‘sh!');
+          return;
+        }
+        window.location.href = 'buyurtmarasmiy.html';
+      });
+
+      renderCart();
+    </script>
+  </body>
+</html>

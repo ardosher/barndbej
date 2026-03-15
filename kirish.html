@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ro‘yxatdan o‘tish — Kanzora</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .register-container {
+        max-width: 420px;
+        margin: 80px auto;
+        background: var(--panel);
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      }
+      .register-container h2 {
+        font-family: 'Playfair Display', serif;
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--ink);
+      }
+      .register-container form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .register-container input {
+        background: #1a1b1f;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .register-container input:focus {
+        outline: none;
+        border-color: var(--cta);
+      }
+      .register-container button {
+        background: var(--cta);
+        color: var(--cta-ink);
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .register-container button:hover {
+        opacity: 0.9;
+      }
+      .register-container p {
+        margin-top: 10px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .register-container a {
+        color: var(--cta);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .register-container a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="container">
+      <div class="brand">Kanzora</div>
+      <div class="actions">
+        <a href="index.html" class="ghost">Bosh sahifa</a>
+      </div>
+    </header>
+
+    <!-- Register Box -->
+    <div class="register-container">
+      <h2>Ro‘yxatdan o‘tish</h2>
+      <form id="regForm">
+        <input type="text" id="regName" placeholder="Ismingiz" required />
+        <input type="email" id="regEmail" placeholder="Email" required />
+        <input type="password" id="regPass" placeholder="Parol" required />
+        <input
+          type="password"
+          id="regPassConfirm"
+          placeholder="Parolni qayta kiriting"
+          required
+        />
+
+        <!-- Captcha -->
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 5px;">
+          <div id="captchaQuestion" style="background: #333; color: #fff; padding: 10px; border-radius: 8px; font-weight: bold; min-width: 80px; text-align: center;">
+            0 + 0 = ?
+          </div>
+          <input type="number" id="captchaInput" placeholder="Javobni yozing" required style="margin: 0;" />
+        </div>
+
+        <button type="submit" id="regBtn">Ro‘yxatdan o‘tish</button>
+      </form>
+      <p>Allaqachon hisobingiz bormi? <a href="royhat.html">Kirish</a></p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="copy">© 2025 Kanzora — Barcha huquqlar himoyalangan</div>
+    </footer>
+
+    <script>
+      // Captcha logikasi
+      let captchaResult = 0;
+      function refreshCaptcha() {
+        const a = Math.floor(Math.random() * 10) + 1;
+        const b = Math.floor(Math.random() * 10) + 1;
+        captchaResult = a + b;
+        document.getElementById('captchaQuestion').textContent = `${a} + ${b} = ?`;
+      }
+      refreshCaptcha();
+
+      document
+        .getElementById('regForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('regName').value.trim();
+          const email = document.getElementById('regEmail').value.trim();
+          const password = document.getElementById('regPass').value;
+          const confirm = document.getElementById('regPassConfirm').value;
+          const captchaVal = parseInt(document.getElementById('captchaInput').value);
+
+          if (captchaVal !== captchaResult) {
+            alert("Captcha xato! Iltimos, matematik amalni to'g'ri bajaring.");
+            refreshCaptcha();
+            document.getElementById('captchaInput').value = '';
+            return;
+          }
+
+          if (password !== confirm) return alert('Parollar mos kelmadi!');
+
+          try {
+            const res = await fetch('http://localhost:3000/api/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, password }),
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+              alert(data.message);
+              window.location.href = 'royhat.html';
+            } else {
+              alert(data.message || 'Xatolik yuz berdi');
+            }
+          } catch (err) {
+            alert("Server bilan bog'lanishda xato!");
+          }
+        });
+    </script>
+  </body>
+</html>
+            document.getElementById('captchaInput').value = '';
+            return;
+          }
+
+          if (password !== confirm) return alert('Parollar mos kelmadi!');
+
+          try {
+            const res = await fetch('http://localhost:3000/api/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, password }),
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+              alert(data.message);
+              window.location.href = 'royhat.html';
+            } else {
+              alert(data.message || 'Xatolik yuz berdi');
+            }
+          } catch (err) {
+            alert("Server bilan bog'lanishda xato!");
+          }
+        });
+    </script>
+  </body>
+</html>

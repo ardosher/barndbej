@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bolalar kiyimlari — Kanzora Kids</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bolalar.css" />
+    <link rel="stylesheet" href="media.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="container kids-header">
+      <div class="brand">KANZORA KIDS 👶</div>
+      <button
+        id="hamburgerBtn"
+        class="hamburger"
+        aria-label="Menu"
+        aria-controls="mainMenu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav class="menu" id="mainMenu">
+        <a href="index.html" class="menulink">Bosh sahifa</a>
+        <a href="#" class="menulink">Yangi kolleksiya</a>
+        <a href="#" class="menulink">Chegirmalar</a>
+        <a
+          href="support.html"
+          class="menulink"
+          style="color: var(--ink); text-decoration: none; font-weight: 600"
+          >Support</a
+        >
+      </nav>
+      <div class="actions">
+        <input class="search" placeholder="Qidirish: kurtka, shim, krasofka…" />
+        <!-- Savatcha tugmasi -->
+        <button id="cartBtn">🛒 Savatcha</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero kids-hero">
+      <div class="hero-label container">
+        <h1>Bolalar uchun quvnoq kiyimlar</h1>
+        <p>Rang-barang, qulay va sifatli kolleksiya</p>
+        <a href="#shop" class="cta">Mahsulotlarni ko‘rish</a>
+      </div>
+    </section>
+
+    <!-- Product grid -->
+    <section class="container" id="shop">
+      <div class="section-head">
+        <h2>Bolalar uchun mahsulotlar</h2>
+        <a href="#">Barchasi →</a>
+      </div>
+
+      <!-- Admin orqali dinamik chiqadigan joy -->
+      <div class="products" id="productsContainer">
+        <!-- Qo‘lda yozilgan mahsulotlar (default) -->
+        <article class="card kids-card">
+          <img src="./images/kids-kurtka.jpg" alt="Bolalar kurtka" />
+          <div class="body">
+            <h3>Kurtka Kids</h3>
+            <div class="price"><span class="new">180 000 so‘m</span></div>
+            <button class="add" data-title="Kurtka Kids" data-price="180000">
+              Savatchaga qo‘shish
+            </button>
+          </div>
+        </article>
+
+        <article class="card kids-card">
+          <img src="./images/kids-koylak.jpg" alt="Bolalar ko‘ylak" />
+          <div class="body">
+            <h3>Ko‘ylak Kids</h3>
+            <div class="price"><span class="new">120 000 so‘m</span></div>
+            <button class="add" data-title="Ko‘ylak Kids" data-price="120000">
+              Savatchaga qo‘shish
+            </button>
+          </div>
+        </article>
+
+        <article class="card kids-card">
+          <img src="./images/kids-shim.jpg" alt="Bolalar shim" />
+          <div class="body">
+            <h3>Shim Kids</h3>
+            <div class="price"><span class="new">140 000 so‘m</span></div>
+            <button class="add" data-title="Shim Kids" data-price="140000">
+              Savatchaga qo‘shish
+            </button>
+          </div>
+        </article>
+
+        <article class="card kids-card">
+          <img src="./images/kids-sport.jpg" alt="Krasofka" />
+          <div class="body">
+            <h3>Krasofka Kids</h3>
+            <div class="price"><span class="new">220 000 so‘m</span></div>
+            <button class="add" data-title="Krasofka Kids" data-price="220000">
+              Savatchaga qo‘shish
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Promo banner -->
+    <section class="promo container kids-promo">
+      <div class="promo-left">
+        <h3>Back-to-School setlari 🎒</h3>
+        <p>Kurtka + shim + krasofka — 15% chegirma</p>
+        <a class="cta ghost" href="#">Sotib olish</a>
+      </div>
+      <div class="promo-right">
+        <img src="./images/kids-banner.jpg" alt="Bolalar banner" />
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="kids-footer">
+      <div class="container foot">
+        <div>
+          <h5>Xizmatlar</h5>
+          <a href="yetkaz.html">Yetkazib berish</a>
+          <a href="qaytarish.html">Qaytarish</a>
+          <a href="olcham.html">O‘lcham gid</a>
+        </div>
+        <div>
+          <h5>Aloqa</h5>
+          <a href="bizxaqimizda.html">Biz haqimizda</a>
+          <a href="aloqa.html">Kontaktlar</a>
+        </div>
+      </div>
+      <div class="copy">© 2025 Kanzora Kids</div>
+      <a href="admin.html">...</a>
+    </footer>
+
+    <!-- Cart drawer -->
+    <aside id="drawer">
+      <div class="drawer-head">
+        <strong>Savatcha</strong>
+        <button id="drawerClose" aria-label="Yopish">✕</button>
+      </div>
+      <div id="cartItems" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div>Jami: <strong id="cartTotal">0</strong> so‘m</div>
+        <button id="checkoutBtn" class="cta">Buyurtma berish</button>
+      </div>
+    </aside>
+    <div id="overlay"></div>
+
+    <!-- Scripts -->
+    <script src="./script.js"></script>
+  </body>
+</html>

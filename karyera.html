@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Karyera — Kanzora</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Kichik qo'shimcha uslublar (style.css bilan uyg'un) */
+      .hero-small {
+        background: linear-gradient(
+          180deg,
+          rgba(20, 20, 22, 0.3),
+          rgba(20, 20, 22, 0.6)
+        );
+        padding: 40px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-small .container {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .hero-small h1 {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        color: var(--ink);
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .jobs {
+        display: grid;
+        gap: 16px;
+        margin: 24px 0;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+      .job-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .job-card h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .job-meta {
+        color: var(--muted);
+        font-size: 14px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .job-actions {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--cta);
+        color: var(--cta-ink);
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .about {
+        background: transparent;
+        padding: 12px 0;
+        color: var(--muted);
+      }
+
+      .faq {
+        margin: 20px 0;
+        display: grid;
+        gap: 12px;
+      }
+      .faq-item {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 12px;
+        border-radius: 10px;
+      }
+      .faq-item h4 {
+        margin: 0 0 6px 0;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 80;
+        visibility: hidden;
+        opacity: 0;
+        transition: 0.18s;
+      }
+      .modal.show {
+        visibility: visible;
+        opacity: 1;
+      }
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .modal-box {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        width: 100%;
+        max-width: 520px;
+        border-radius: 12px;
+        padding: 18px;
+        z-index: 90;
+      }
+      .modal-box h3 {
+        margin: 0 0 12px 0;
+      }
+      .form-row {
+        display: flex;
+        gap: 10px;
+      }
+      .form-row input,
+      .form-row textarea {
+        flex: 1;
+      }
+      input[type='text'],
+      input[type='email'],
+      input[type='file'],
+      textarea {
+        background: #1a1b1f;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        padding: 10px;
+        border-radius: 8px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .modal-foot {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 12px;
+      }
+      .small-muted {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 640px) {
+        .hero-small .container {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .form-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="container" style="padding-top: 18px; padding-bottom: 10px">
+      <div class="brand">Kanzora</div>
+      <nav class="actions">
+        <a href="index.html" class="ghost">Bosh sahifa</a>
+      </nav>
+    </header>
+
+    <!-- Hero small -->
+    <section class="hero-small">
+      <div class="container">
+        <div>
+          <h1>Karyera</h1>
+          <div class="lead">
+            Bizning jamoaga qo‘shiling — kreativ, halol va professional muhit.
+          </div>
+        </div>
+        <div style="text-align: right">
+          <div class="small-muted">Hozirgi ochiq pozitsiyalar:</div>
+          <strong id="openCount" style="font-size: 20px">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <main class="container" style="padding: 28px 16px">
+      <!-- About company -->
+      <section class="about">
+        <h2 style="font-family: 'Playfair Display', serif; margin: 0 0 8px 0">
+          Nima uchun Kanzora?
+        </h2>
+        <p class="small-muted">
+          Biz sifat va klassni qadrlaymiz. Jamoamiz professional, oshkora va
+          ijodiy fikrlaydi. Sizga moslashuvchan ish jadvali, o‘sish
+          imkoniyatlari va adolatli to‘lov taklif qilamiz.
+        </p>
+      </section>
+
+      <!-- Jobs list -->
+      <section>
+        <h2 style="font-family: 'Playfair Display', serif; margin-top: 8px">
+          Ochiq pozitsiyalar
+        </h2>
+        <div class="jobs" id="jobsList">
+          <!-- Job karta namunasi (JS orqali to'ldiriladi hamda misol uchun bir nechta qo'yilgan) -->
+        </div>
+      </section>
+
+      <!-- Benefits / perks -->
+      <section style="margin-top: 18px">
+        <h2 style="font-family: 'Playfair Display', serif">
+          Nimalar taklif qilamiz
+        </h2>
+        <ul class="small-muted">
+          <li>Moslashuvchan ish vaqti va masofaviy ishlash imkoniyati.</li>
+          <li>Malaka oshirish uchun treninglar va seminarlar.</li>
+          <li>Sog‘lik sug‘urtasi va ish joyida qulay muhit.</li>
+          <li>Kichik jamoaviy tadbirlar va kompaniya bayramlari.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section style="margin-top: 18px">
+        <h2 style="font-family: 'Playfair Display', serif">
+          Tez-tez so‘raladigan savollar
+        </h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h4>Qanday qilib ariza yuboraman?</h4>
+            <p class="small-muted">
+              Har bir pozitsiyada "Ariza yuborish" tugmasi bor — unga bosib
+              arizangizni yuborishingiz mumkin.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4>Hujjatlar qayerga yuboriladi?</h4>
+            <p class="small-muted">
+              Hozircha arizalar lokal saqlanadi (test uchun). Keyinchalik ular
+              serverga yuboriladi yoki emailga yo‘naltiriladi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section style="margin-top: 18px; margin-bottom: 36px">
+        <h2 style="font-family: 'Playfair Display', serif">Kontakt</h2>
+        <div class="small-muted">
+          Savollar uchun:
+          <a href="mailto:hr@kanzora.uz" style="color: var(--cta)"
+            >hr@kanzora.uz</a
+          >
+          yoki telefon: +998 90 123 45 67
+        </div>
+      </section>
+    </main>
+
+    <!-- Apply Modal -->
+    <div id="applyModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop"></div>
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <h3 id="modalTitle">Ariza yuborish</h3>
+        <div id="jobInfo" class="small-muted">Pozitsiya:</div>
+
+        <form id="applyForm" style="margin-top: 12px">
+          <input type="hidden" id="jobId" />
+          <div class="form-row">
+            <input type="text" id="appName" placeholder="Ismingiz" required />
+          </div>
+          <div class="form-row" style="margin-top: 8px">
+            <input type="email" id="appEmail" placeholder="Email" required />
+          </div>
+          <div style="margin-top: 8px">
+            <textarea
+              id="appMessage"
+              placeholder="Qisqacha o'zingiz va tajribangiz haqida..."
+              required
+            ></textarea>
+          </div>
+          <div style="margin-top: 8px" class="small-muted">
+            Iltimos CV faylini yuklash — .pdf yoki .docx (sinfiy test uchun fayl
+            haqiqiy yuborilmaydi)
+          </div>
+          <div style="margin-top: 8px">
+            <input type="file" id="appFile" accept=".pdf,.doc,.docx" />
+          </div>
+
+          <div class="modal-foot">
+            <button type="button" id="modalClose" class="btn-ghost">
+              Bekor qilish
+            </button>
+            <button type="submit" class="btn-primary">Yuborish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 24px">
+      <div class="container copy">
+        © 2025 Kanzora — Barcha huquqlar himoyalangan
+      </div>
+    </footer>
+
+    <!-- JS: job list va modal -->
+    <script>
+      (function () {
+        // Namuna ochiq pozitsiyalar (keyinchalik serverdan olinadi)
+        const jobsData = [
+          {
+            id: 'jr-designer',
+            title: 'Jr. UI/UX Dizayner',
+            location: 'Toshkent (gibrid)',
+            type: 'To‘liq stavka',
+            exp: '0-2 yil',
+            desc: 'Interfeys dizayni, prototiplash va dizayn tizimiga yordam berish.',
+          },
+          {
+            id: 'frontend-dev',
+            title: 'Frontend Dasturchi (React/JS)',
+            location: 'Toshkent yoki masofaviy',
+            type: 'To‘liq stavka',
+            exp: '2+ yil',
+            desc: 'Veb ilovalar, performans optimizatsiyasi va jamoa bilan ish.',
+          },
+          {
+            id: 'store-manager',
+            title: 'Do‘kon boshqaruvchisi',
+            location: 'Toshkent',
+            type: 'To‘liq stavka',
+            exp: '3+ yil',
+            desc: 'Do‘kon operatsiyalari, mijozlar bilan ishlash va jamoa boshqaruvi.',
+          },
+        ];
+
+        const jobsList = document.getElementById('jobsList');
+        const openCount = document.getElementById('openCount');
+
+        function renderJobs() {
+          if (!jobsList) return;
+          jobsList.innerHTML = '';
+          jobsData.forEach((job) => {
+            const div = document.createElement('div');
+            div.className = 'job-card';
+            div.innerHTML = `
+            <div>
+              <h3>${job.title}</h3>
+              <div class="job-meta">
+                <span>${job.location}</span>
+                <span>•</span>
+                <span>${job.type}</span>
+                <span>•</span>
+                <span>Ta'lim: ${job.exp}</span>
+              </div>
+              <p class="small-muted" style="margin-top:10px">${job.desc}</p>
+            </div>
+            <div class="job-actions">
+              <button class="btn-ghost" data-id="${job.id}" onclick="viewDetails && viewDetails('${job.id}')">Batafsil</button>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn-primary apply-btn" data-id="${job.id}">Ariza yuborish</button>
+              </div>
+            </div>
+          `;
+            jobsList.appendChild(div);
+          });
+
+          if (openCount) openCount.textContent = jobsData.length;
+        }
+
+        // Modal elementlar
+        const modal = document.getElementById('applyModal');
+        const modalClose = document.getElementById('modalClose');
+        const applyForm = document.getElementById('applyForm');
+        const jobInfo = document.getElementById('jobInfo');
+        const jobIdInput = document.getElementById('jobId');
+
+        // Delegatsiya: apply tugmasi bosilganda modalni ochamiz
+        document.addEventListener('click', function (e) {
+          const btn = e.target.closest && e.target.closest('.apply-btn');
+          if (btn) {
+            const id = btn.dataset.id;
+            openApplyModal(id);
+          }
+        });
+
+        function openApplyModal(id) {
+          const job = jobsData.find((j) => j.id === id);
+          if (!job) return;
+          jobInfo.textContent =
+            'Pozitsiya: ' + job.title + ' — ' + job.location;
+          jobIdInput.value = job.id || '';
+          // reset form
+          applyForm.reset();
+          // ochish
+          modal.classList.add('show');
+          modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+          modal.classList.remove('show');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        // backdrop click
+        document
+          .querySelectorAll('.modal-backdrop')
+          .forEach((b) => b.addEventListener('click', closeModal));
+
+        // Form submit
+        applyForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const id = jobIdInput.value;
+          const name = document.getElementById('appName').value.trim();
+          const email = document.getElementById('appEmail').value.trim();
+          const message = document.getElementById('appMessage').value.trim();
+          const fileInput = document.getElementById('appFile');
+
+          if (!name || !email || !message) {
+            alert("Iltimos barcha majburiy maydonlarni to'ldiring.");
+            return;
+          }
+
+          // Faylni faqat nomini olamiz (server yo'q), lokal test uchun
+          const fileName =
+            fileInput && fileInput.files && fileInput.files[0]
+              ? fileInput.files[0].name
+              : '';
+
+          // Serverga yuborish
+          fetch('http://localhost:3000/api/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ jobId: id, name, email, message, fileName }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              alert('Arizangiz serverga qabul qilindi!');
+              closeModal();
+            })
+            .catch((err) => alert('Serverga yuborishda xato yuz berdi.'));
+        });
+
+        // Batafsilni ko'rsatish (oddiy alert yoki boshqa sahifaga yo'naltirish)
+        window.viewDetails = function (id) {
+          const job = jobsData.find((j) => j.id === id);
+          if (!job) return;
+          alert(
+            job.title +
+              '\\n\\n' +
+              job.desc +
+              '\\n\\nJoylashuv: ' +
+              job.location +
+              '\\nTuri: ' +
+              job.type +
+              '\\nTajriba: ' +
+              job.exp
+          );
+        };
+
+        // Init
+        renderJobs();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O‘lchamlar — Kanzora</title>
+  <style>
+    :root{
+      --bg:#0f0f10;
+      --panel:#151516;
+      --ink:#eaeaea;
+      --muted:#a9a9aa;
+      --line:#232327;
+      --cta:#c9a857;
+      --cta-ink:#141414;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;}
+    .container{max-width:1200px;margin:0 auto;padding:0 16px;}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;border-bottom:1px solid var(--line);}
+    .brand{font-family:"Playfair Display",serif;font-weight:700;font-size:28px;color:var(--ink);}
+    .actions a{background:transparent;color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:8px;text-decoration:none;}
+    .actions a:hover{background:var(--line);}
+
+    main{padding:24px;}
+    h1,h2{font-family:"Playfair Display",serif;margin-bottom:12px;}
+    p{color:var(--muted);margin-bottom:16px;}
+
+    table{width:100%;border-collapse:collapse;margin-top:20px;}
+    table, th, td{border:1px solid var(--line);}
+    th, td{padding:12px;text-align:center;background:var(--panel);color:var(--ink);}
+    th{background:var(--bg);color:var(--cta);}
+    @media(max-width:640px){
+      table, thead, tbody, th, td, tr {display:block;}
+      th {position:absolute;top:-9999px;left:-9999px;}
+      td{position:relative;padding-left:50%;text-align:left;}
+      td::before{position:absolute;left:16px;width:45%;white-space:nowrap;font-weight:600;content:attr(data-label);}
+    }
+
+    footer{border-top:1px solid var(--line);padding:16px 0;margin-top:24px;text-align:center;color:var(--muted);}
+  </style>
+</head>
+<body>
+
+<header class="container">
+  <div class="brand">Kanzora</div>
+  <nav class="actions">
+    <a href="index.html">Bosh sahifa</a>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Kiyim o‘lchamlari jadvali</h1>
+  <p>Quyidagi jadval sizga o‘lchamingizni aniqlashda yordam beradi.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>O‘lcham</th>
+        <th>Ko‘krak (sm)</th>
+        <th>Bel (sm)</th>
+        <th>Son (sm)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="O‘lcham">S</td>
+        <td data-label="Ko‘krak">90-95</td>
+        <td data-label="Bel">75-80</td>
+        <td data-label="Son">90-95</td>
+      </tr>
+      <tr>
+        <td data-label="O‘lcham">M</td>
+        <td data-label="Ko‘krak">96-100</td>
+        <td data-label="Bel">81-85</td>
+        <td data-label="Son">96-100</td>
+      </tr>
+      <tr>
+        <td data-label="O‘lcham">L</td>
+        <td data-label="Ko‘krak">101-105</td>
+        <td data-label="Bel">86-90</td>
+        <td data-label="Son">101-105</td>
+      </tr>
+      <tr>
+        <td data-label="O‘lcham">XL</td>
+        <td data-label="Ko‘krak">106-110</td>
+        <td data-label="Bel">91-95</td>
+        <td data-label="Son">106-110</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<footer>
+  © 2025 Kanzora — Barcha huquqlar himoyalangan
+</footer>
+
+</body>
+</html>

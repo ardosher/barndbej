@@ -1,0 +1,336 @@
+{
+  "users": [
+    {
+      "id": 1773512775463,
+      "name": "ardosher",
+      "email": "a@gmail",
+      "password": "a"
+    },
+    {
+      "id": 1773513221594,
+      "name": "ardosher",
+      "email": "abdullayevardosher3@gmail.com",
+      "password": "a"
+    },
+    {
+      "id": 1773596849498,
+      "name": "admin",
+      "email": "abdullayevardosher4@gmail.com",
+      "password": "$2b$10$1Tc8iruprzbQq6RTXrICPeUYCWOTqI7YguxyZzrV67tYTEW3CRvli",
+      "role": "user"
+    },
+    {
+      "id": 1773596917312,
+      "name": "admin",
+      "email": "abdullayevardosher5@gmail.com",
+      "password": "$2b$10$KnpF4QuG/67dMVPrHmp9DuzYsXedbThvVo1n2.BxkLrRNek3u1oMC",
+      "role": "user"
+    },
+    {
+      "id": 1773597501491,
+      "name": "admin",
+      "email": "chunmadm@gmail.com",
+      "password": "$2b$10$gZk5c0TanzD.1T7tJUEQZuMH5RJzmSvA4YCCvB4FtSsPrhR0hlVfS",
+      "role": "user"
+    },
+    {
+      "id": 1773598796144,
+      "name": "admin",
+      "email": "abdullayevardosher1212@gmail.com",
+      "password": "$2b$10$E49I5Jpo2siqRmuTDU41FOF8Oxgylj7h/Hz0rah3R6QvlotbI4Rui",
+      "role": "user"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Kurtka Kids",
+          "price": 180000,
+          "qty": 1
+        }
+      ],
+      "total": 180000,
+      "date": "2026-03-14T18:25:00.746Z",
+      "status": "Rad etildi"
+    },
+    {
+      "id": 2,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Klassik Kostyum Navy",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "date": "2026-03-14T18:27:51.959Z"
+    },
+    {
+      "id": 3,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Oq Ko‘ylak Premium",
+          "price": 399000,
+          "qty": 1
+        }
+      ],
+      "total": 399000,
+      "date": "2026-03-14T18:32:15.434Z"
+    },
+    {
+      "id": 4,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Orginal sifatli",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "date": "2026-03-14T18:32:28.742Z"
+    },
+    {
+      "id": 5,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Orginal sifatli",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "date": "2026-03-14T18:32:38.678Z"
+    },
+    {
+      "id": 6,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Meta Achki sifatli",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "date": "2026-03-14T18:36:02.295Z"
+    },
+    {
+      "id": 7,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Klassik Kostyum Navy",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "date": "2026-03-14T18:41:02.864Z",
+      "status": "Rad etildi"
+    },
+    {
+      "id": 8,
+      "user": "Mijoz",
+      "items": [
+        {
+          "title": "Meta Achki sifatli",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "date": "2026-03-14T18:45:59.286Z"
+    },
+    {
+      "id": 9,
+      "user": "admin",
+      "items": [
+        {
+          "title": "Orginal sifatli",
+          "price": 2399000,
+          "qty": 2
+        },
+        {
+          "title": "Loafer Teri",
+          "price": 999000,
+          "qty": 3
+        },
+        {
+          "title": "Trench Palto Beige",
+          "price": 1799000,
+          "qty": 3
+        },
+        {
+          "title": "Air jordan",
+          "price": 399000,
+          "qty": 2
+        }
+      ],
+      "total": 13990000,
+      "status": "Kutilmoqda",
+      "date": "2026-03-15T17:49:07.934Z"
+    },
+    {
+      "id": 10,
+      "user": "admin",
+      "items": [
+        {
+          "title": "Meta Achki sifatli",
+          "price": 2399000,
+          "qty": 1
+        },
+        {
+          "title": "Oq Ko‘ylak Premium",
+          "price": 399000,
+          "qty": 1
+        },
+        {
+          "title": "Kurtka Kids",
+          "price": 180000,
+          "qty": 1
+        }
+      ],
+      "total": 2978000,
+      "status": "Yetkazilmoqda",
+      "date": "2026-03-15T18:00:21.148Z"
+    },
+    {
+      "id": 11,
+      "user": "Adminbekaku",
+      "items": [
+        {
+          "title": "Orginal sifatli",
+          "price": 2399000,
+          "qty": 1
+        }
+      ],
+      "total": 2399000,
+      "status": "Tasdiqlandi",
+      "date": "2026-03-15T18:17:49.120Z"
+    },
+    {
+      "id": 12,
+      "user": "Admin",
+      "items": [
+        {
+          "title": "Oq Ko‘ylak Premium",
+          "price": 399000,
+          "qty": 2
+        }
+      ],
+      "total": 798000,
+      "status": "Yetkazilmoqda",
+      "date": "2026-03-15T18:21:19.331Z"
+    }
+  ],
+  "jobApplications": [],
+  "chats": [
+    {
+      "userEmail": "admin@gmail.com",
+      "messages": [
+        {
+          "sender": "user",
+          "text": "salom",
+          "time": "2026-03-15T18:16:28.448Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:16:29.070Z"
+        },
+        {
+          "sender": "admin",
+          "text": "> salom\n\nassalomu alaykum",
+          "time": "2026-03-15T18:16:46.649Z"
+        },
+        {
+          "sender": "user",
+          "text": "savolim bor edi",
+          "time": "2026-03-15T18:17:00.097Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:17:00.717Z"
+        },
+        {
+          "sender": "admin",
+          "text": "> savolim bor edi\n\nqanday?",
+          "time": "2026-03-15T18:17:17.312Z"
+        },
+        {
+          "sender": "user",
+          "text": "xechqanday",
+          "time": "2026-03-15T18:26:06.137Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:26:06.759Z"
+        },
+        {
+          "sender": "admin",
+          "text": "> xechqanday\n\naha",
+          "time": "2026-03-15T18:26:22.250Z"
+        },
+        {
+          "sender": "user",
+          "text": "🎁",
+          "time": "2026-03-15T18:29:02.208Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:29:02.844Z"
+        },
+        {
+          "sender": "user",
+          "text": "🤔",
+          "time": "2026-03-15T18:29:06.036Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:29:06.659Z"
+        },
+        {
+          "sender": "admin",
+          "text": "> 🤔\n\nsalom",
+          "time": "2026-03-15T18:30:06.027Z"
+        },
+        {
+          "sender": "user",
+          "text": "🎁",
+          "time": "2026-03-15T18:35:41.096Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:35:41.715Z"
+        },
+        {
+          "sender": "user",
+          "text": "a🎁a",
+          "time": "2026-03-15T18:35:48.486Z"
+        },
+        {
+          "sender": "admin",
+          "text": "Savolingiz adminga yubordim, tez orada ko‘rib chiqiladi.",
+          "time": "2026-03-15T18:35:49.131Z"
+        },
+        {
+          "sender": "admin",
+          "text": "> a🎁a\n\nnima",
+          "time": "2026-03-15T18:36:03.905Z"
+        }
+      ]
+    }
+  ]
+}

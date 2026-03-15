@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand — Premium Erkaklar Kolleksiyasi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./media.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Headerdagi o'ng tomon elementlarini tartibga solish */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 15px; /* Elementlar orasidagi masofa */
+    }
+
+    /* Savatcha tugmasi dizayni */
+    #cartBtn {
+      background-color: #000; /* Qora fon (Premium uslub) */
+      color: #fff;            /* Oq yozuv */
+      border: 1px solid #000;
+      padding: 10px 20px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 4px;     /* Biroz yumaloq burchaklar */
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #cartBtn:hover {
+      background-color: #333; /* Sichqoncha borganda ochroq bo'lishi */
+      transform: translateY(-2px); /* Biroz ko'tarilish effekti */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Savatcha ichidagi son (badge) */
+    #cartCount {
+      background-color: #d4af37; /* Oltin rang */
+      color: #000;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Savatcha ichidagi mahsulotlar */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .remove-item {
+      background: transparent;
+      border: none;
+      color: #ff4d4d;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Savatchaga qo'shganda tugma titrashi animatsiyasi */
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+    #cartBtn.shake {
+      animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top notice -->
+  <div class="topbar">🕴️ Yangi mavsum: kostyum & paltolar — 60% gacha chegirma</div>
+
+  <!-- Header -->
+  <header class="container">
+    <div class="brand">KANZORA</div>
+    <button id="hamburgerBtn" class="hamburger" aria-label="Menu" aria-controls="mainMenu" aria-expanded="false">☰</button>
+    <nav class="menu" id="mainMenu">
+      <a href="./bolalar.html" class="menulink" style="color:var(--ink); text-decoration:none; font-weight:600;">Bolalar dokoni</a>
+      <button class="menulink has-mega">Kolleksiya</button>
+      <button class="menulink">Yangiliklar</button>
+      <button class="menulink">Aksiyalar</button>
+      <button class="menulink">Do‘konlar</button>
+      <a href="support.html" class="menulink" style="text-decoration:none; color:inherit;">Support</a>
+    </nav>
+    <div class="actions">
+      <input class="search" placeholder="Qidirish: kostyum, palto, ko‘ylak…" />
+      <div id="authSection" style="display: flex; gap: 10px; align-items: center;">
+        <a href="royhat.html" id="userLink" class="ghost">Kirish</a>
+        <a href="kirish.html" id="regLink" class="ghost">Ro‘yxatdan o‘tish</a>
+      </div>
+      <div id="userSection" style="display: none; gap: 10px; align-items: center;">
+        <a href="profil.html" id="profileLink" style="color: var(--gold); text-decoration: none; font-weight: 600;">Profil</a>
+        <button id="logoutBtn" class="ghost" style="padding: 5px 10px; font-size: 12px;">Chiqish</button>
+      </div>
+
+        <!-- Savat tugmasi -->
+      <button id="cartBtn">🛒 Savatcha (<span id="cartCount">0</span>)</button>
+
+
+    </div>
+  </header>
+
+  <!-- Mega (simple) -->
+  <div class="mega" id="mega">
+    <div>
+      <h4>Kostyumlar</h4>
+      <a href="#">Klassik fit</a>
+      <a href="#">Slim fit</a>
+      <a href="#">3 qismli</a>
+    </div>
+    <div>
+      <h4>Ustki kiyim</h4>
+      <a href="#">Paltolar</a>
+      <a href="#">Jaketlar</a>
+      <a href="#">Plash</a>
+    </div>
+    <div>
+      <h4>Aksessuarlar</h4>
+      <a href="#">Galstuk</a>
+      <a href="#">Kamar</a>
+      <a href="#">Paypoq</a>
+    </div>
+    <div class="mega-img">
+      <img src="https://images.unsplash.com/photo-1594938298603-c8148c4f7bea?q=80&w=800&auto=format&fit=crop" alt="">
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-img current" style="background-image:url('https://images.unsplash.com/photo-1520975930276-6a6c9a5a43a3?q=80&w=1600&auto=format&fit=crop')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1520975682031-6e27f6f8b9b5?q=80&w=1600&auto=format&fit=crop')"></div>
+    <div class="hero-label container">
+      <h1>Yozgi Elegans Kolleksiyasi</h1>
+      <p>Tabiiy matolar, mukammal tikuv va o‘lchamlar diapazoni.</p>
+      <a href="#shop" class="cta">Kolleksiyani ko‘rish</a>
+    </div>
+  </section>
+
+  <!-- Collections tiles -->
+  <section class="container tiles" id="shop">
+    <a class="tile" href="#">
+      <img src="./images/kastyum.jpg" alt="">
+      <span>Kostyumlar</span>
+    </a>
+    <a class="tile" href="#">
+      <img src="./images/images.jpg" alt="">
+      <span>Paltolar</span>
+    </a>
+    <a class="tile" href="#">
+      <img src="./images/koyle.jpg" alt="">
+      <span>Ko‘ylaklar</span>
+    </a>
+  </section>
+
+  <!-- Product grid -->
+  <section class="container">
+    <div class="section-head">
+      <h2>Tanlangan mahsulotlar</h2>
+      <select id="sortProducts" style="padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;">
+        <option value="default">Saralash</option>
+        <option value="low">Arzonroq</option>
+        <option value="high">Qimmatroq</option>
+      </select>
+      <a href="#">Barchasi →</a>
+    </div>
+    <div class="products">
+      <!-- Card 1 -->
+      <article class="card">
+        <div class="badge">-15%</div>
+        <img src="./images/kastyum.jpg" alt="">
+        <div class="body">
+          <h3>Klassik Kostyum Navy</h3>
+          <div class="price"><span class="new">2 399 000 so‘m</span> <span class="old">2 829 000</span></div>
+          <button class="add" data-title="Klassik Kostyum Navy" data-price="2399000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="badge">-15%</div>
+        <img src="./images/image.webp" alt="">
+        <div class="body">
+          <h3>Meta Achki</h3>
+          <div class="price"><span class="new">2 399 000 so‘m</span> <span class="old">2 829 000</span></div>
+          <button class="add" data-title="Meta Achki sifatli" data-price="2399000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+       <article class="card">
+        <div class="badge">-15%</div>
+        <img src="./images/kepka.avif" alt="">
+        <div class="body">
+          <h3>Orginal Nike kepka</h3>
+          <div class="price"><span class="new">250 000 so‘m</span> <span class="old">300 000</span></div>
+          <button class="add" data-title="Orginal sifatli" data-price="2399000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <img src="./images/cske7kjvgbkipf22c7ug.jpg" alt="">
+        <div class="body">
+          <h3>Oq Ko‘ylak Premium</h3>
+          <div class="price"><span class="new">145 000 so‘m</span></div>
+          <button class="add" data-title="Oq Ko‘ylak Premium" data-price="399000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+
+            <article class="card">
+        <img src="./images/jordan.avif" alt="">
+        <div class="body">
+          <h3>Nike Krasofkasi</h3>
+          <div class="price"><span class="new"1 399 000 so‘m></span></div>
+          <button class="add" data-title="Air jordan" data-price="399000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="badge">Yangi</div>
+        <img src="./images/palto.avif" alt="">
+        <div class="body">
+          <h3>Trench Paltо Beige</h3>
+          <div class="price"><span class="new">20 799 000 so‘m</span></div>
+          <button class="add" data-title="Trench Palto Beige" data-price="1799000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <img src="./images/optimize.webp" alt="">
+        <div class="body">
+          <h3>Loafer Teri</h3>
+          <div class="price"><span class="new">250 000 so‘m</span> <span class="old">1 199 000</span></div>
+          <button class="add" data-title="Loafer Teri" data-price="999000">Savatchaga qo‘shish</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Promo banner -->
+  <section class="promo container">
+    <div class="promo-left">
+      <h3>Back-to-Office setlari</h3>
+      <p>Kostyum + ko‘ylak + galstuk — 10% qo‘shimcha chegirma.</p>
+      <a class="cta ghost" href="#">Sotib olish</a>
+      <h1><a href="bolalar.html">Bollalar KIyimi</a><h1>
+    </div>
+    <div class="promo-right">
+      <img src="./images/cxhegirmaku 60.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div>
+        <h5>Xizmatlar</h5>
+        <a href="yetkaz.html">Yetkazib berish</a>
+        <a href="qaytarish.html">Qaytarish</a>
+        <a href="olcham.html">O‘lcham gid</a>
+      </div>
+      <div>
+        <h5>Kompaniya</h5>
+        <a href="bizxaqimizda.html">Biz haqimizda</a>
+        <a href="karyera.html">Karyera</a>
+        <a href="aloqa.html">Aloqa</a>
+      </div>
+      <div>
+        <h5>Obuna</h5>
+        <form id="newsletter">
+          <input id="email" type="email" placeholder="Email kiriting" />
+          <button type="submit" class="add">Obuna bo‘lish</button>
+        </form>
+      </div>
+    </div>
+    <div class="copy">© 2025 Kanzora</div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <aside id="drawer">
+    <div class="drawer-head">
+      <strong>Savatcha</strong>
+      <button id="drawerClose" aria-label="Yopish">✕</button>
+    </div>
+
+
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div>Jami: <strong id="cartTotal">0</strong> so‘m</div>
+      <button id="checkoutBtn" class="cta">Buyurtma berish</button>
+    </div>
+  </aside>
+  <div id="overlay"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

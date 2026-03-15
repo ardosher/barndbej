@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Kanzora</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background-color: #f4f4f4;
+        color: #333;
+      }
+      .admin-container {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 250px;
+        background: #222;
+        color: #fff;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sidebar h2 {
+        margin-bottom: 20px;
+        color: var(--gold);
+      }
+      .sidebar button {
+        background: transparent;
+        border: none;
+        color: #ccc;
+        text-align: left;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 4px;
+      }
+      .sidebar button:hover,
+      .sidebar button.active {
+        background: #444;
+        color: #fff;
+      }
+      .content {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+      }
+
+      /* Orders Table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background: #333;
+        color: #fff;
+      }
+      .status-select {
+        padding: 5px;
+        border-radius: 4px;
+      }
+
+      /* Chat Section */
+      .chat-layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 20px;
+        height: 70vh; /* Balandlikni ekranga moslash (taxminan 70%) */
+        min-height: 500px; /* Lekin 500px dan kichkina bo'lmasin */
+        background: #fff;
+        border: 1px solid #ddd;
+        overflow: hidden; /* Chat tashqariga chiqib ketmasligi uchun */
+      }
+      .user-list {
+        border-right: 1px solid #ddd;
+        overflow-y: auto;
+      }
+      .user-item {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+      }
+      .user-item:hover,
+      .user-item.active {
+        background: #f0f0f0;
+      }
+      .chat-box {
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* To'liq balandlikni egallash */
+        overflow: hidden; /* Ichki elementlar siqib chiqarilmasligi uchun */
+      }
+      .messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #fafafa;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0; /* Flexbox ichida scroll to'g'ri ishlashi uchun muhim */
+      }
+      .msg {
+        max-width: 70%;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+      .msg.user {
+        align-self: flex-start;
+        background: #e0e0e0;
+      }
+      .msg.admin {
+        align-self: flex-end;
+        background: var(--gold);
+        color: #000;
+      }
+      .msg.system {
+        align-self: center;
+        background: #ddd;
+        color: #555;
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 99px;
+        margin: 8px 0;
+      }
+      .msg.user {
+        cursor: pointer;
+      } /* Reply uchun */
+      .reply-quote {
+        background: rgba(0, 0, 0, 0.05);
+        border-left: 3px solid #ccc;
+        padding: 5px 10px;
+        margin-bottom: 5px;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .chat-input {
+        padding: 10px;
+        border-top: 1px solid #ddd;
+        display: flex;
+        gap: 10px;
+      }
+      .chat-input input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      #replyingPreview {
+        background: #f0f0f0;
+        padding: 8px;
+        font-size: 12px;
+        border-bottom: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-container">
+      <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <button onclick="showTab('orders')" class="active">
+          📦 Buyurtmalar
+        </button>
+        <button onclick="showTab('chat')">💬 Support Chat</button>
+        <button onclick="logout()">Chiqish</button>
+      </div>
+
+      <div class="content">
+        <!-- ORDERS TAB -->
+        <div id="tab-orders">
+          <h1>Barcha Buyurtmalar</h1>
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Mijoz</th>
+                <th>Telefon</th>
+                <th>Jami</th>
+                <th>Holat</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- CHAT TAB -->
+        <div id="tab-chat" style="display: none">
+          <h1>Mijozlar bilan Chat</h1>
+          <div class="chat-layout">
+            <div class="user-list" id="chatUserList">
+              <!-- Userlar ro'yxati chiqadi -->
+            </div>
+            <div class="chat-box">
+              <div id="replyingPreview" style="display: none"></div>
+              <div class="messages" id="adminMessages">
+                <p style="text-align: center; color: #999; margin-top: 20px">
+                  Foydalanuvchini tanlang
+                </p>
+              </div>
+              <div class="chat-input">
+                <input
+                  type="text"
+                  id="adminMsgInput"
+                  placeholder="Javob yozing..."
+                  disabled
+                />
+                <button
+                  onclick="sendAdminMessage()"
+                  class="cta"
+                  id="adminSendBtn"
+                  disabled
+                >
+                  Yuborish
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_URL = 'http://localhost:3000/api';
+      let currentChatUser = null;
+      let replyingTo = null;
+
+      // Admin check
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user || user.role !== 'admin') {
+        alert('Siz admin emassiz!');
+        window.location.href = 'index.html';
+      }
+
+      function showTab(tab) {
+        document.getElementById('tab-orders').style.display =
+          tab === 'orders' ? 'block' : 'none';
+        document.getElementById('tab-chat').style.display =
+          tab === 'chat' ? 'block' : 'none';
+
+        document
+          .querySelectorAll('.sidebar button')
+          .forEach((b) => b.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if (tab === 'orders') loadOrders();
+        if (tab === 'chat') loadChatUsers();
+      }
+
+      // --- ORDERS LOGIC ---
+      async function loadOrders() {
+        const res = await fetch(API_URL + '/admin/data', {
+          headers: { 'x-user-role': 'admin' },
+        });
+        const data = await res.json();
+        const tbody = document.querySelector('#ordersTable tbody');
+        tbody.innerHTML = '';
+
+        data.orders.reverse().forEach((order) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+        <td>#${order.id}</td>
+        <td>${order.user}</td>
+        <td>${order.phone || '-'}</td>
+        <td>${order.total.toLocaleString()} so'm</td>
+        <td>
+          <select class="status-select" onchange="updateStatus(${order.id}, this.value)">
+            <option value="Kutilmoqda" ${order.status === 'Kutilmoqda' ? 'selected' : ''}>Kutilmoqda</option>
+            <option value="Tasdiqlandi" ${order.status === 'Tasdiqlandi' ? 'selected' : ''}>Tasdiqlandi</option>
+            <option value="Yetkazilmoqda" ${order.status === 'Yetkazilmoqda' ? 'selected' : ''}>Yetkazilmoqda</option>
+            <option value="Yetkazib berildi" ${order.status === 'Yetkazib berildi' ? 'selected' : ''}>Yetkazib berildi</option>
+            <option value="Rad etildi" ${order.status === 'Rad etildi' ? 'selected' : ''}>Rad etildi</option>
+          </select>
+        </td>
+        <td>
+          <button onclick="alert('Batafsil ma\\'lumot: ' + JSON.stringify('${order.items.length} ta mahsulot'))">Ko'rish</button>
+        </td>
+      `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      async function updateStatus(id, newStatus) {
+        await fetch(`${API_URL}/admin/orders/${id}/status`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-user-role': 'admin',
+          },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        alert("Holat o'zgartirildi: " + newStatus);
+      }
+
+      // --- CHAT LOGIC ---
+      async function loadChatUsers() {
+        const res = await fetch(API_URL + '/admin/data', {
+          headers: { 'x-user-role': 'admin' },
+        });
+        const data = await res.json();
+        const list = document.getElementById('chatUserList');
+        list.innerHTML = '';
+
+        if (data.chats) {
+          data.chats.forEach((chat) => {
+            const div = document.createElement('div');
+            div.className = 'user-item';
+            div.textContent = chat.userEmail;
+            div.onclick = () => openChat(chat.userEmail);
+            list.appendChild(div);
+          });
+        }
+      }
+
+      async function openChat(email) {
+        currentChatUser = email;
+        cancelReply(); // Boshqa chatga o'tganda replyni tozalash
+        document.getElementById('adminMsgInput').disabled = false;
+        document.getElementById('adminSendBtn').disabled = false;
+        document
+          .querySelectorAll('.user-item')
+          .forEach((u) => u.classList.remove('active'));
+        event.target.classList.add('active');
+
+        await refreshMessages();
+      }
+
+      async function refreshMessages() {
+        if (!currentChatUser) return;
+        const res = await fetch(`${API_URL}/chat/${currentChatUser}`);
+        const msgs = await res.json();
+
+        const container = document.getElementById('adminMessages');
+        container.innerHTML = '';
+        msgs.forEach((m) => {
+          const div = document.createElement('div');
+          div.className = `msg ${m.sender}`;
+
+          // Reply va oddiy matnni ajratish
+          if (m.text && m.text.includes('\n\n') && m.text.startsWith('> ')) {
+            const parts = m.text.split('\n\n');
+            const quote = parts.shift().replace('> ', '');
+            const replyText = parts.join('\n\n');
+
+            div.innerHTML = `
+                <blockquote class="reply-quote">${quote}</blockquote>
+                ${replyText}
+              `;
+          } else {
+            div.textContent = m.text;
+          }
+
+          if (m.sender === 'user') {
+            div.setAttribute('onclick', `setReply(this)`);
+          }
+          container.appendChild(div);
+        });
+        container.scrollTop = container.scrollHeight;
+      }
+
+      async function sendAdminMessage() {
+        const input = document.getElementById('adminMsgInput');
+        const text = input.value;
+        if (!text || !currentChatUser) return;
+
+        let messageToSend = text;
+        if (replyingTo) {
+          // Faqat birinchi qatorni olamiz, uzun bo'lmasligi uchun
+          const quote = replyingTo.split('\n')[0];
+          messageToSend = `> ${quote}\n\n${text}`;
+        }
+
+        await fetch(`${API_URL}/chat/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userEmail: currentChatUser,
+            sender: 'admin',
+            message: messageToSend,
+          }),
+        });
+
+        input.value = '';
+        cancelReply();
+        refreshMessages();
+      }
+
+      function setReply(element) {
+        replyingTo = element.textContent;
+        const preview = document.getElementById('replyingPreview');
+        preview.style.display = 'block';
+        preview.innerHTML = `
+          <span style="font-weight:bold; color:#555;">Javob berilmoqda:</span>
+          <em style="color:#777;">"${replyingTo.substring(0, 50)}..."</em>
+          <button onclick="cancelReply()" style="float:right; background:none; border:none; cursor:pointer; font-size:16px;">&times;</button>
+        `;
+      }
+
+      function cancelReply() {
+        replyingTo = null;
+        document.getElementById('replyingPreview').style.display = 'none';
+      }
+
+      function logout() {
+        localStorage.removeItem('user');
+        window.location.href = 'index.html';
+      }
+
+      // Dastlabki yuklash
+      loadOrders();
+    </script>
+  </body>
+</html>

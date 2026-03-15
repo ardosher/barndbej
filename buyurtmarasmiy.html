@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Buyurtmani rasmiylashtirish — Kanzora</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .checkout-page {
+        max-width: 800px;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 30px;
+      }
+      .summary,
+      .checkout-form {
+        background: var(--panel);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      .summary h3,
+      .checkout-form h3 {
+        margin-top: 0;
+        font-family: 'Playfair Display', serif;
+      }
+      .item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 14px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 5px;
+      }
+      form input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: #1a1b1f;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: #fff;
+      }
+      .total-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--gold);
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="brand">KANZORA</div>
+      <a href="index.html" class="ghost">Qaytish</a>
+    </header>
+
+    <main class="container checkout-page">
+      <section class="summary">
+        <h3>Sizning buyurtmangiz</h3>
+        <div id="summaryItems"></div>
+        <div class="total-price">Jami: <span id="finalTotal">0</span> so'm</div>
+      </section>
+
+      <section class="checkout-form">
+        <h3>Ma'lumotlaringizni to'ldiring</h3>
+        <form id="finalOrderForm">
+          <input
+            type="text"
+            id="custName"
+            placeholder="Ism familiyangiz"
+            required
+          />
+          <input
+            type="tel"
+            id="custPhone"
+            placeholder="Telefon raqamingiz (+998...)"
+            required
+          />
+          <input
+            type="text"
+            id="custAddress"
+            placeholder="Yetkazib berish manzili"
+            required
+          />
+          <button
+            type="submit"
+            class="cta"
+            style="width: 100%; border: none; cursor: pointer"
+          >
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const cart = JSON.parse(localStorage.getItem('cartData') || '[]');
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+      if (!user) {
+        alert('Iltimos, avval tizimga kiring!');
+        window.location.href = 'royhat.html';
+      } else if (document.getElementById('custName')) {
+        document.getElementById('custName').value = user.name;
+      }
+
+      function renderSummary() {
+        const container = document.getElementById('summaryItems');
+        let total = 0;
+        container.innerHTML = '';
+
+        cart.forEach((item) => {
+          const itemTotal = item.price * (item.qty || 1);
+          total += itemTotal;
+          container.innerHTML += `
+                    <div class="item">
+                        <span>${item.title} (x${item.qty || 1})</span>
+                        <span>${itemTotal.toLocaleString()} so'm</span>
+                    </div>
+                `;
+        });
+        document.getElementById('finalTotal').textContent =
+          total.toLocaleString();
+      }
+
+      document
+        .getElementById('finalOrderForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (cart.length === 0) return alert("Savatcha bo'sh!");
+
+          const orderData = {
+            user: document.getElementById('custName').value,
+            phone: document.getElementById('custPhone').value,
+            address: document.getElementById('custAddress').value,
+            items: cart,
+            total: cart.reduce((s, i) => s + i.price * (i.qty || 1), 0),
+          };
+
+          try {
+            const res = await fetch('http://localhost:3000/api/checkout', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(orderData),
+            });
+            const data = await res.json();
+            if (data.success) {
+              localStorage.removeItem('cartData');
+
+              if (
+                confirm(
+                  'Rahmat! Buyurtmangiz qabul qilindi. ID: ' +
+                    data.orderId +
+                    "\n\nBuyurtma holatini ko'rish uchun OK ni bosing yoki 'Buyurtmalarim' bo'limi orqali ko'ring."
+                )
+              ) {
+                window.location.href = 'profil.html';
+              } else {
+                window.location.href = 'index.html';
+              }
+            }
+          } catch (err) {
+            alert('Xatolik yuz berdi!');
+          }
+        });
+
+      renderSummary();
+    </script>
+  </body>
+</html>
